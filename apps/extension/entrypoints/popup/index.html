@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Personal Browser Agent</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div class="title-row">
+          <h1>Browser Agent</h1>
+          <span id="status-badge" class="badge badge-muted">Loading...</span>
+        </div>
+      </header>
+
+      <div id="error-box" class="error hidden"></div>
+
+      <section id="pair-view" class="section hidden">
+        <form id="pair-form" class="form">
+          <label class="field">
+            <span>Pairing Code</span>
+            <input
+              id="pair-code"
+              type="text"
+              placeholder="XXXX-XXXX"
+              autocomplete="off"
+              required
+            />
+          </label>
+
+          <label class="field">
+            <span>Browser Name</span>
+            <input id="browser-name" type="text" placeholder="My Chrome" required />
+          </label>
+
+          <label class="field">
+            <span>Server WebSocket URL</span>
+            <input
+              id="server-url"
+              type="url"
+              placeholder="wss://backendextension.marspanel.app/ws/extension"
+              required
+            />
+          </label>
+
+          <button id="pair-btn" type="submit" class="btn btn-primary">Pair Browser</button>
+        </form>
+      </section>
+
+      <section id="paired-view" class="section hidden">
+        <div class="info-card">
+          <div class="info-row">
+            <span class="label">Browser</span>
+            <strong id="paired-name">—</strong>
+          </div>
+          <div class="info-row">
+            <span class="label">Server</span>
+            <span id="paired-server" class="mono">—</span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="reconnect-btn" type="button" class="btn btn-secondary">Reconnect</button>
+          <button id="unpair-btn" type="button" class="btn btn-danger">Unpair</button>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

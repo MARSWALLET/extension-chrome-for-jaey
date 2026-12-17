@@ -1,0 +1,19 @@
+{
+  "name": "personal-browser-agent",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev:server": "pnpm --filter @agent/server dev",
+    "dev:web": "pnpm --filter @agent/web dev",
+    "dev:extension": "pnpm --filter @agent/extension dev",
+    "build": "pnpm --filter @agent/shared build && pnpm --filter @agent/server build && pnpm --filter @agent/web build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "db:generate": "pnpm --filter @agent/server db:generate",
+    "db:migrate": "pnpm --filter @agent/server db:migrate",
+    "hash-password": "pnpm --filter @agent/server hash-password"
+  }
+}

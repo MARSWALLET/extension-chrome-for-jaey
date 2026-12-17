@@ -1,0 +1,11 @@
+node_modules/
+.pnpm-store/
+dist/
+.next/
+.wxt/
+.output/
+coverage/
+*.tsbuildinfo
+.env
+.env.local
+.env.*.local

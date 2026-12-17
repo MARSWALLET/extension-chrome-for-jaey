@@ -1,0 +1,1 @@
+ALTER TABLE "browsers" ADD COLUMN IF NOT EXISTS "enabled" boolean DEFAULT true NOT NULL;
